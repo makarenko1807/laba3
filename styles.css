@@ -1,0 +1,375 @@
+/*
+ * Фінальний CSS: Відновлено всі оригінальні стилі та інтегровано адаптивність ЛР3.
+ * Виправлено центрування таблиць та функціональність клік-зон.
+ */
+
+/* === БАЗОВІ СТИЛІ (Mobile-First) === */
+
+body {
+  text-align: center;
+  background-color: #222;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+/* Адаптивні заголовки */
+header h1,
+main h2 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Навігація (Flexbox 1) */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+}
+nav a:hover {
+  color: orange;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Базові стилі для .block (мобільна версія) */
+.block img {
+  /* Збільшуємо максимальну ширину зображення для мобільного/десктопу */
+  max-width: 400px;
+  margin-bottom: 1rem;
+}
+/* Гнучкі медіа */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Клік-зона */
+.clickable-image {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.zone {
+  position: absolute;
+  border: 2px solid #74f3f9;
+  display: block;
+  text-indent: -9999px;
+  cursor: pointer;
+}
+
+/* Таблиці (Центрування та Адаптивність) */
+article,
+section {
+  text-align: center; /* Центрує таблиці та інші блокові елементи всередині */
+}
+table {
+  border-collapse: collapse;
+  margin: 20px auto;
+  width: 95%; /* Адаптивна ширина */
+  max-width: 1000px;
+  display: block; /* Для overflow-x на мобільних */
+  overflow-x: auto;
+  white-space: nowrap;
+}
+th,
+td {
+  border: 1px solid white;
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Footer (Flexbox 3) */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #111;
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+footer a {
+  color: orange;
+  text-decoration: none;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* === info-section (Flexbox для адаптації) === */
+.info-section {
+  margin-bottom: 50px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column; /* Вертикальний стек на мобільному */
+  align-items: center;
+  overflow: hidden;
+}
+/* Скасування float-класів на мобільних для коректної роботи Flexbox */
+.float-left,
+.float-right,
+.float-center {
+  float: none;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+  border-radius: 10px;
+}
+.info-section p {
+  text-align: justify;
+  padding: 0 1rem;
+}
+
+/* === Накладання трьох фото === */
+.overlay-images {
+  position: relative;
+  width: 220px;
+  height: 170px;
+  margin: 20px auto 0 auto;
+}
+.overlay-images img {
+  position: absolute;
+  width: 150px;
+  border-radius: 10px;
+  left: 35px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.overlay-images img:nth-child(1) {
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+.overlay-images img:nth-child(2) {
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+}
+.overlay-images img:nth-child(3) {
+  top: 30px;
+  left: 30px;
+  z-index: 3;
+  opacity: 0.8;
+}
+
+/* === Форми та інше === */
+main {
+  margin-top: 60px;
+}
+.form-section {
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+}
+.registration form {
+  display: flex;
+  flex-direction: column;
+}
+
+.registration {
+  background-color: #1e3a5f;
+}
+.login {
+  background-color: #1b5e20;
+}
+.feedback {
+  background-color: #b59d00;
+  color: #222;
+}
+
+/* Розміри та вигляд полів */
+label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+input,
+select,
+textarea {
+  margin-top: 5px;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: none;
+  width: 95%; /* Адаптивна ширина на мобільних */
+}
+textarea {
+  resize: none;
+}
+
+.registration .form-left,
+.registration .form-right {
+  width: 100%; /* Повна ширина на мобільних, перевизначається у @media */
+}
+/* КНОПКА */
+.button {
+  margin: 5px;
+  padding: 8px 15px;
+  background-color: orange;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+}
+.button:hover {
+  background-color: #ffb84d;
+}
+
+/* News Block (Flexbox 2) */
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+.block .text h3,
+.block .text p {
+  text-align: center;
+}
+
+/* Список пісень */
+section {
+  text-align: center; /* Центрує вміст, включаючи список */
+}
+
+.songs {
+  list-style-type: disc;
+  padding-left: 25px;
+  margin: 0 auto;
+  max-width: 400px;
+  display: inline-block;
+}
+.songs li {
+  padding: 5px 0;
+  color: white;
+  text-align: left;
+}
+
+/* === МЕДІА-ЗАПИТИ === */
+
+/* 1. МЕДІА-ЗАПИТ: Планшети (min-width: 768px) */
+@media (min-width: 768px) {
+  /* Header/Navigation */
+  header {
+    display: block;
+    text-align: center;
+  }
+
+  .registration form {
+    flex-direction: row; /* Горизонтальний макет */
+    gap: 2rem;
+  }
+  .registration .form-left,
+  .registration .form-right {
+    width: 48%; /* Дві колонки */
+  }
+  input,
+  select,
+  textarea {
+    width: 100%; /* Заповнює 100% ширини колонки */
+  }
+
+  /* Table Fixes: Повернення до стандартного відображення для центрування */
+  table {
+    display: table;
+    overflow-x: hidden;
+    white-space: normal;
+  }
+
+  /* Grid 1: Afisha/Concerts */
+  .afisha-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  /* Flexbox 1: Навігація */
+  nav ul {
+    flex-wrap: nowrap; /* Забороняє перенесення на десктопі */
+    gap: 1.5rem;
+  }
+
+  /* Flexbox 2: News Block (Horizontal) */
+  .block {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .block img {
+    /* Встановлюємо фіксовану ширину для десктопу і забороняємо стискатися */
+    width: 350px;
+    flex-shrink: 0; /* Не дозволяємо зображенню стискатися */
+    margin-right: 1.5rem;
+  }
+  .block .text {
+    flex-grow: 1; /* Дозволяємо тексту зайняти весь вільний простір */
+  }
+
+  /* info-section: Відновлення float-логіки для desktop */
+  .info-section {
+    display: block; /* Повертаємо до блокового режиму для float */
+    text-align: left;
+    overflow: visible;
+  }
+  .float-left {
+    float: left;
+    margin: 10px 15px 10px 0;
+    width: 150px;
+  }
+  .float-right {
+    float: right;
+    margin: 10px 0 10px 15px;
+    width: 150px;
+  }
+  .float-center {
+    float: none;
+    display: block;
+    margin: 10px auto;
+    width: 200px;
+  }
+
+  /* Flexbox 3: Футер */
+  footer {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+  }
+}
+
+/* 2. МЕДІА-ЗАПИТ: Десктоп (min-width: 1024px) */
+@media (min-width: 1024px) {
+  body {
+    padding: 0 4rem;
+  }
+}
+
+/* 3. МЕДІА-ЗАПИТ: Великі монітори (min-width: 1200px) */
+@media (min-width: 1200px) {
+  main {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
